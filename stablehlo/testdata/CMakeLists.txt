@@ -12,6 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+if (STABLEHLO_INCLUDE_TESTS)
 configure_lit_site_cfg(
   ${CMAKE_CURRENT_SOURCE_DIR}/lit.site.cfg.py.in
   ${CMAKE_CURRENT_BINARY_DIR}/lit.site.cfg.py
@@ -26,4 +27,4 @@ add_lit_testsuite(check-stablehlo-testdata "Running the testdata/ suite"
   stablehlo-translate
 )
 add_dependencies(check-stablehlo-slow check-stablehlo-testdata)
-
+endif()
